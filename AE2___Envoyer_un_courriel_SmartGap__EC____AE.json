@@ -1,0 +1,403 @@
+{
+  "name": "AE2 - Envoyer un courriel SmartGap (EC) - AE",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "48da7c98-748e-422d-9176-20a09bd5d92f",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        520,
+        1160
+      ],
+      "webhookId": "7fdb2cde-762a-42ad-9716-64d52b268691",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['Prénom'] }} {{ $json.Nom }} changer dans l'email",
+        "options": {}
+      },
+      "id": "d8ee661e-0b8a-466c-841a-83fd3ff7d757",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        600,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 👋 Welcome to n8n!\nThis example shows how to build an AI Agent that interacts with your e-mail messaging.\n\n### 1. Connect your accounts\n- Set up your [OpenAI credentials](https://docs.n8n.io/integrations/builtin/credentials/openai/?utm_source=n8n_app&utm_medium=credential_settings&utm_campaign=create_new_credentials_modal) in the `OpenAI Model` node \n- Connect your SMTP server to interact with the world.\n\n### 2. Ready to test it?\nClick Chat below and start asking questions! For example you can try :\n\nSend an e-mail to Eustache at ct@smartgap.io about this topic \"Do you want buy a new car, we have offers that might interest you !\" and sign the message \"salamander cars\"",
+        "height": 449,
+        "width": 319,
+        "color": 6
+      },
+      "id": "f187f73b-ffa9-4e3f-8bdd-0995e354ba15",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {}
+      },
+      "id": "df36f8eb-25df-4857-8e5d-39b2de2618f3",
+      "name": "OpenAI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        620,
+        -220
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "vc48Qinqyy6SUdmz",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "### Want to learn more?\nWant to learn more about AI and how to apply it best in n8n? Have a look at our [new tutorial series on YouTube](https://www.youtube.com/watch?v=yzvLfHb0nqE&lc).",
+        "height": 100,
+        "width": 317,
+        "color": 6
+      },
+      "id": "dca84575-aa79-4f8f-b7b7-259d950076c7",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "Salamandre <barbatruc@ikmail.com>",
+        "toEmail": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To_Email', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "html": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('HTML', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false,
+          "bccEmail": "barbatruc@ikmail.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSendTool",
+      "typeVersion": 2.1,
+      "position": [
+        800,
+        980
+      ],
+      "id": "987d3de0-e821-4a1e-b3e2-d374c609ba54",
+      "name": "Send Email",
+      "webhookId": "84011959-41b7-4970-999c-de16f4db9008",
+      "credentials": {
+        "smtp": {
+          "id": "ug9ka7PaGFf0ITRv",
+          "name": "SMTP account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "Please be kind with my SMTP server.\n\nThanks,\nWilfried.",
+        "height": 120
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        1020
+      ],
+      "id": "7f817f53-f9ab-452e-91e7-7d9ab2d751fc",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1v8tLomPvU2rcM1q8VVdoyuCx4wIvmIxaJ32WeTC6Brw",
+          "mode": "list",
+          "cachedResultName": "E-mail",
+          "cachedResultUrl": "https://docs.google.com/document/d/1v8tLomPvU2rcM1q8VVdoyuCx4wIvmIxaJ32WeTC6Brw/edit?usp=drivesdk"
+        },
+        "options": {
+          "binaryPropertyName": "email_body",
+          "googleFileConversion": {
+            "conversion": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        360,
+        -400
+      ],
+      "id": "56c667f5-3281-460b-bc08-33b181113363",
+      "name": "Google Drive",
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "hsHUFZvjmvdMVZh7",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1cDNOC9tUOefnn8FBW1ba8ZQ8TssEevtJ",
+          "mode": "list",
+          "cachedResultName": "Smart Gap - Présentation Corporate.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1cDNOC9tUOefnn8FBW1ba8ZQ8TssEevtJ/view?usp=drivesdk"
+        },
+        "options": {
+          "binaryPropertyName": "brochure"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1060,
+        -360
+      ],
+      "id": "7c348b7e-c2d0-4092-a4a8-02b049e57854",
+      "name": "Google Drive1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "hsHUFZvjmvdMVZh7",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets').item.json['Adresse courriel'] }}",
+        "subject": "test",
+        "message": "={{ $('Google Drive').item.binary.email_body.data.base64Decode().replace(\"**nom**\", $node[\"Google Sheets\"].json[\"Nom\"])}}\n",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "brochure"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1340,
+        -360
+      ],
+      "id": "1288c2ac-44eb-459b-81a2-89afe2c29739",
+      "name": "Gmail",
+      "webhookId": "136f004d-71fa-4947-bb1d-887a0cc748c2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "fHNUupFUnhggDteq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Ai-cB-qyMFOt6X-Fx0Ko_QK0mMw_Y_m5wDdzzAYKpaI",
+          "mode": "list",
+          "cachedResultName": "prospects email",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ai-cB-qyMFOt6X-Fx0Ko_QK0mMw_Y_m5wDdzzAYKpaI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Feuille 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ai-cB-qyMFOt6X-Fx0Ko_QK0mMw_Y_m5wDdzzAYKpaI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        100,
+        -400
+      ],
+      "id": "b55eac7d-55a6-46d8-a1bf-923806368358",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Npftnx0VePkAp9rD",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2020,
+        -1220
+      ],
+      "typeVersion": 1,
+      "id": "28c6ff8b-2173-4cc3-be1c-1d8d9e0b8c2e",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -340
+      ],
+      "id": "d6d310a3-4047-4afe-9746-517d6d77dba8",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "https://docs.google.com/document/d/1v8tLomPvU2rcM1q8VVdoyuCx4wIvmIxaJ32WeTC6Brw/edit?tab=t.0"
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        780,
+        -160
+      ],
+      "id": "d64c681e-0fb7-4c5f-801f-27cc8ad04b08",
+      "name": "Google Docs",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "doKZdbwwLysosq87",
+          "name": "Google Docs account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        []
+      ]
+    },
+    "OpenAI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "Google Drive": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive1": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail": {
+      "main": [
+        []
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Google Drive1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Docs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b57b20b0-cff7-4d37-8644-cfe8e8700891",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b52c2e4ae37972d346adc8194a97076d80949016d3a4879a62a863340d91e894"
+  },
+  "id": "TtNNdaZf0Q0FQcVl",
+  "tags": []
+}

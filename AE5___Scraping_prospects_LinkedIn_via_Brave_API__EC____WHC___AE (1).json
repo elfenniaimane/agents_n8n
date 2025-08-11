@@ -1,0 +1,1319 @@
+{
+  "name": "AE5 - Scraping prospects LinkedIn via Brave API (EC) - WHC - AE",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://api.search.brave.com/res/v1/web/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "=site:\"www.linkedin.com/in\" OR \"fr.linkedin.com/in\" \"{{ $('On form submission').item.json.Profession }}\" \"{{ $if($('On form submission').item.json['Profession (alternative)'], $('On form submission').item.json['Profession (alternative)'], \"\") }}\"{{ $if($('On form submission').item.json.Secteur, $('On form submission').item.json.Secteur, \"\") }} \"{{ $('On form submission').item.json.Localisation }}\""
+            },
+            {
+              "name": "count",
+              "value": "20"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $runIndex }}"
+            },
+            {
+              "name": "country",
+              "value": "fr"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept-Encoding",
+              "value": "gzip"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -800,
+        596
+      ],
+      "id": "dc6e6889-bef2-4a6d-b3ee-c9e2a46ce4c2",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "5MKcO6DN5z8o1Oj5",
+          "name": "Brave Search API - Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "web.results",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -580,
+        596
+      ],
+      "id": "e0ab5b35-af8a-4502-8c52-3031e60c5e99",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1bf23d97-169e-4a0c-a946-0040d4f6259c",
+              "name": "title",
+              "value": "={{ $json.title.split(\" - \") }}",
+              "type": "array"
+            },
+            {
+              "id": "5af95f07-3c3f-4da0-bddf-7bbf94c5ea71",
+              "name": "profile_url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "0cdb6a45-6514-4ddf-9ff0-005d477cfa90",
+              "name": "description",
+              "value": "={{ $json.description.removeTags().split(\" · \") }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -360,
+        596
+      ],
+      "id": "e37881b4-0ef5-4fa5-bf4a-5d94fc833742",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54fc2c92-0952-4ea8-9b4f-8050ef199e65",
+              "name": "=Nom",
+              "value": "={{ $json.title[0].replaceAll(\"\\\"\", \"\").replaceAll(\"[\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a3dbab88-5889-4c76-968a-16f169550c95",
+              "name": "Poste",
+              "value": "={{ $json.title[1].replaceAll(\"\\\"\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "8de148fb-1627-48e3-8782-db5000849be5",
+              "name": "Entreprise",
+              "value": "={{ $json.title[2].replaceAll(\"\\\"\", \"\").replaceAll(\"| LinkedIn]\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "1c5f7599-d181-437f-a06a-c82314bfbeb6",
+              "name": "URL profile LinkeIn",
+              "value": "={{ $json.profile_url }}",
+              "type": "string"
+            },
+            {
+              "id": "780bc564-1798-4584-b891-fbba55939275",
+              "name": "Description",
+              "value": "={{ $json.description[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "8392e9fe-b9f9-4617-8cc3-dfd4e834643f",
+              "name": "Experience",
+              "value": "={{ $if($json.description[1].includes(\"Experience\"), $json.description[1].slice(12), \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "276d8dfb-687a-4993-a450-40d7e2249a40",
+              "name": "Enseignement",
+              "value": "={{ $if($json.description[2].includes(\"Location\"), $json.description[2].slice(10), \"\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        650
+      ],
+      "id": "3f40eb61-b83e-4e4a-9e82-32749e040ba3",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1BmXfjllRoxXo4kZJkxBmTtONkOvpxekuRpgInPpSvb0",
+          "mode": "list",
+          "cachedResultName": "Scraping prospects LinkedIn v-2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BmXfjllRoxXo4kZJkxBmTtONkOvpxekuRpgInPpSvb0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Feuille 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1XvOdBVdyt2okc-RES0R66lWb5AyfceSU9IzsrlDSgVI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {
+            "Nom": "={{ $json['﻿Nom'] }}",
+            "Poste": "={{ $json.Poste }}",
+            "URL profile LinkeIn": "={{ $json['URL profile LinkeIn'] }}",
+            "Description": "={{ $json.Description }}",
+            "Entreprise": "={{ $json.Entreprise }}",
+            "Experience": "={{ $json.Experience }}",
+            "Enseignement": "={{ $json.Enseignement }}",
+            "Localisation": "={{ $json.Localisation }}"
+          },
+          "matchingColumns": [
+            "Nom"
+          ],
+          "schema": [
+            {
+              "id": "Nom",
+              "displayName": "Nom",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Poste",
+              "displayName": "Poste",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Entreprise",
+              "displayName": "Entreprise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "URL profile LinkeIn",
+              "displayName": "URL profile LinkeIn",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Experience",
+              "displayName": "Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Enseignement",
+              "displayName": "Enseignement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Localisation",
+              "displayName": "Localisation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Connexions",
+              "displayName": "Connexions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "validé",
+              "displayName": "validé",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        660
+      ],
+      "id": "46bd0732-bed8-4dc6-b75e-a5d7bf0c1a18",
+      "name": "Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Npftnx0VePkAp9rD",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cc25909d-3aa8-4b3b-bfbe-54e8cf5e11f0",
+              "name": "Profession",
+              "value": "={{ $('On form submission').item.json.Profession }}",
+              "type": "string"
+            },
+            {
+              "id": "3d891b67-c1af-47fd-99ef-9fcee845329e",
+              "name": "Profession (alternative)",
+              "value": "={{ $('On form submission').item.json['Profession (alternative)'] }}",
+              "type": "string"
+            },
+            {
+              "id": "f40d9cf8-f53a-41b3-8930-8d81a1521ed8",
+              "name": "Secteur",
+              "value": "={{ $('On form submission').item.json.Secteur }}",
+              "type": "string"
+            },
+            {
+              "id": "cd6214ca-4dfa-4094-81da-bc95b5f63afc",
+              "name": "Localisation",
+              "value": "={{ $('On form submission').item.json.Localisation }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1020,
+        1021
+      ],
+      "id": "67688b6f-806a-4b27-bffe-997848aed7e1",
+      "name": "Edit Fields3",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0d91ca2a-a0b5-4228-9125-aa0c8066aa8f",
+              "leftValue": "={{ $runIndex + 1 }}",
+              "rightValue": 3,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1480,
+        1020
+      ],
+      "id": "53816c97-7e39-4c13-9998-d38979102b2c",
+      "name": "If",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "amount": 3
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1500,
+        1500
+      ],
+      "id": "7ea92967-4428-4fec-a5ae-c400c0aea4c8",
+      "name": "Wait",
+      "webhookId": "6b2e25ae-7b4f-4a13-8540-f6538646bda5",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "formTitle": "Linkedin scraping tool",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Profession",
+              "placeholder": "Directeur des systèmes d'information",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Profession (alternative)",
+              "placeholder": "DSI"
+            },
+            {
+              "fieldLabel": "Secteur",
+              "placeholder": "Hospitalier"
+            },
+            {
+              "fieldLabel": "Localisation",
+              "placeholder": "France",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -1240,
+        1021
+      ],
+      "id": "c4444ad6-4273-4c5a-a3c2-01b44b3a9dd1",
+      "name": "On form submission",
+      "webhookId": "91d7bfee-51b6-49fd-b4dd-5f7b36b335b8"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54fc2c92-0952-4ea8-9b4f-8050ef199e65",
+              "name": "=Nom",
+              "value": "={{ $json.Nom }}",
+              "type": "string"
+            },
+            {
+              "id": "a3dbab88-5889-4c76-968a-16f169550c95",
+              "name": "Poste",
+              "value": "={{ $json.Poste }}",
+              "type": "string"
+            },
+            {
+              "id": "8de148fb-1627-48e3-8782-db5000849be5",
+              "name": "Entreprise",
+              "value": "={{ $json.Entreprise }}",
+              "type": "string"
+            },
+            {
+              "id": "1c5f7599-d181-437f-a06a-c82314bfbeb6",
+              "name": "URL profile LinkeIn",
+              "value": "={{ $json['URL profile LinkeIn'] }}",
+              "type": "string"
+            },
+            {
+              "id": "20017792-f8fa-4a46-8be3-81bac8a8537b",
+              "name": "Description",
+              "value": "={{ $json.Description }}",
+              "type": "string"
+            },
+            {
+              "id": "0b6dcde7-c1f7-408b-94e6-3d48027cf1ad",
+              "name": "Experience",
+              "value": "={{ $json.Experience }}",
+              "type": "string"
+            },
+            {
+              "id": "a40a33c5-a5d6-4127-9d6f-2fb0267d7bd9",
+              "name": "Enseignement",
+              "value": "={{ $json.Enseignement }}",
+              "type": "string"
+            },
+            {
+              "id": "49e40403-d11f-4460-8002-0ea3d2804876",
+              "name": "Localisation",
+              "value": "={{ $if($json.Localisation && $json.Localisation.trim() !== \"\", $json.Localisation, $('On form submission').item.json.Localisation) }}",
+              "type": "string"
+            },
+            {
+              "id": "170319f8-8c5c-4a81-b6d6-9f5adb8f05bc",
+              "name": "Connexions",
+              "value": "={{ $json.Connexions }}",
+              "type": "string"
+            },
+            {
+              "id": "a6751d1d-b33c-4fbf-9e69-bf9f680fa6bf",
+              "name": "validé",
+              "value": "non",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        300,
+        650
+      ],
+      "id": "4af4600d-2fcb-4ee7-be0b-87fc3eed4e10",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.description[1] }}",
+                    "rightValue": "=Experience",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "097cb0ab-9e3d-4eeb-a314-8af3a5e3777c"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a49f0c00-bff8-4b1d-a66a-64dd52c02e82",
+                    "leftValue": "={{ $json.description[2] }}",
+                    "rightValue": "Experience",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8991917c-5278-4413-b0d9-fff7495aac0d",
+                    "leftValue": "={{ $json.description[2] }}",
+                    "rightValue": "Education",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "23953712-b4b0-4631-88e4-740b9e418e27",
+                    "leftValue": "={{ $json.description[3] }}",
+                    "rightValue": "Location",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0751dd3c-cd7d-4658-ad1c-03ee2e3fdf58",
+                    "leftValue": "={{ $json.description[4] }}",
+                    "rightValue": "connections",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -140,
+        554
+      ],
+      "id": "43c3534f-27e0-46eb-ad75-467f5b6fed85",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54fc2c92-0952-4ea8-9b4f-8050ef199e65",
+              "name": "=Nom",
+              "value": "={{ $json.title[0].replaceAll(\"\\\"\", \"\").replaceAll(\"[\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a3dbab88-5889-4c76-968a-16f169550c95",
+              "name": "Poste",
+              "value": "={{ $json.title[1].replaceAll(\"\\\"\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "8de148fb-1627-48e3-8782-db5000849be5",
+              "name": "Entreprise",
+              "value": "={{ $json.title[2].replaceAll(\"\\\"\", \"\").replaceAll(\"| LinkedIn]\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "1c5f7599-d181-437f-a06a-c82314bfbeb6",
+              "name": "URL profile LinkeIn",
+              "value": "={{ $json.profile_url }}",
+              "type": "string"
+            },
+            {
+              "id": "780bc564-1798-4584-b891-fbba55939275",
+              "name": "Description",
+              "value": "={{ $json.description[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "8392e9fe-b9f9-4617-8cc3-dfd4e834643f",
+              "name": "Experience",
+              "value": "={{ $if($json.description[1].includes(\"Experience\"), $json.description[1].slice(12), \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "276d8dfb-687a-4993-a450-40d7e2249a40",
+              "name": "Enseignement",
+              "value": "={{ $if($json.description[2].includes(\"Education\"), $json.description[2].slice(11), \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "87ecf32a-5b89-4630-a97a-289b6497e276",
+              "name": "Connexions",
+              "value": "={{ $if($json.description[3].includes(\"connections\"), $json.description[3].slice(10), \"\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        450
+      ],
+      "id": "5af034ab-72a7-46b8-bb9e-2f8dc8ef50f3",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54fc2c92-0952-4ea8-9b4f-8050ef199e65",
+              "name": "=Nom",
+              "value": "={{ $json.title[0].replaceAll(\"\\\"\", \"\").replaceAll(\"[\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a3dbab88-5889-4c76-968a-16f169550c95",
+              "name": "Poste",
+              "value": "={{ $json.title[1].replaceAll(\"\\\"\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "8de148fb-1627-48e3-8782-db5000849be5",
+              "name": "Entreprise",
+              "value": "={{ $json.title[2].replaceAll(\"\\\"\", \"\").replaceAll(\"| LinkedIn]\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "1c5f7599-d181-437f-a06a-c82314bfbeb6",
+              "name": "URL profile LinkeIn",
+              "value": "={{ $json.profile_url }}",
+              "type": "string"
+            },
+            {
+              "id": "780bc564-1798-4584-b891-fbba55939275",
+              "name": "Description",
+              "value": "={{ $json.description[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "8392e9fe-b9f9-4617-8cc3-dfd4e834643f",
+              "name": "Experience",
+              "value": "={{ $if($json.description[1].includes(\"Experience\"), $json.description[1].slice(12), \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "276d8dfb-687a-4993-a450-40d7e2249a40",
+              "name": "Enseignement",
+              "value": "={{ $if($json.description[2].includes(\"Education\"), $json.description[2].slice(11), \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "87ecf32a-5b89-4630-a97a-289b6497e276",
+              "name": "Localisation",
+              "value": "={{ $if($json.description[3].includes(\"Location\"), $json.description[3].slice(10), \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "b0716068-a5bc-47f9-b841-d905dcad35ee",
+              "name": "Connexions",
+              "value": "={{ $if($json.description[4].includes(\"connections\"), $json.description[4].slice(0,4).trim(), \"\") }}    ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        221
+      ],
+      "id": "563c3e51-d61a-4606-badc-132667ce7d92",
+      "name": "Edit Fields6"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54fc2c92-0952-4ea8-9b4f-8050ef199e65",
+              "name": "=Nom",
+              "value": "={{ $json.title[0].replaceAll(\"\\\"\", \"\").replaceAll(\"[\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a3dbab88-5889-4c76-968a-16f169550c95",
+              "name": "Poste",
+              "value": "={{ $json.title[1].replaceAll(\"\\\"\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "8de148fb-1627-48e3-8782-db5000849be5",
+              "name": "Entreprise",
+              "value": "={{ $json.title[2].replaceAll(\"\\\"\", \"\").replaceAll(\"| LinkedIn]\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "1c5f7599-d181-437f-a06a-c82314bfbeb6",
+              "name": "URL profile LinkeIn",
+              "value": "={{ $json.profile_url }}",
+              "type": "string"
+            },
+            {
+              "id": "780bc564-1798-4584-b891-fbba55939275",
+              "name": "Description",
+              "value": "={{ $json.description[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "8392e9fe-b9f9-4617-8cc3-dfd4e834643f",
+              "name": "Experience",
+              "value": "={{ $if($json.description[1].includes(\"Experience\"), $json.description[1].slice(12), \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "276d8dfb-687a-4993-a450-40d7e2249a40",
+              "name": "Enseignement",
+              "value": "={{ $if($json.description[2].includes(\"Education\"), $json.description[2].slice(11), \"\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        925
+      ],
+      "id": "fcfb4700-6d94-4cce-a9be-168646261767",
+      "name": "Edit Fields7"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "54fc2c92-0952-4ea8-9b4f-8050ef199e65",
+              "name": "=Nom",
+              "value": "={{ $json.title[0].replaceAll(\"\\\"\", \"\").replaceAll(\"[\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a3dbab88-5889-4c76-968a-16f169550c95",
+              "name": "Poste",
+              "value": "={{ $json.title[1].replaceAll(\"\\\"\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "8de148fb-1627-48e3-8782-db5000849be5",
+              "name": "Entreprise",
+              "value": "={{ $json.title[2].replaceAll(\"\\\"\", \"\").replaceAll(\"| LinkedIn]\", \"\").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "1c5f7599-d181-437f-a06a-c82314bfbeb6",
+              "name": "URL profile LinkeIn",
+              "value": "={{ $json.profile_url }}",
+              "type": "string"
+            },
+            {
+              "id": "780bc564-1798-4584-b891-fbba55939275",
+              "name": "Description",
+              "value": "={{ $json.description[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "8392e9fe-b9f9-4617-8cc3-dfd4e834643f",
+              "name": "Experience",
+              "value": "={{ $if($json.description[1].includes(\"Experience\"), $json.description[1].slice(12), \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "276d8dfb-687a-4993-a450-40d7e2249a40",
+              "name": "Enseignement",
+              "value": "={{ $if($json.description[2].includes(\"Education\"), $json.description[2].slice(11), \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "87ecf32a-5b89-4630-a97a-289b6497e276",
+              "name": "Localisation",
+              "value": "={{ $if($json.description[3].includes(\"Location\"), $json.description[3].slice(10), \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "b0716068-a5bc-47f9-b841-d905dcad35ee",
+              "name": "Connexions",
+              "value": "={{ $if($json.description[4].includes(\"connections\"), $json.description[4], \"\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        1125
+      ],
+      "id": "7ec8900a-d36a-45ff-9c79-af2b652b47fd",
+      "name": "Edit Fields8"
+    },
+    {
+      "parameters": {
+        "url": "=http://api.geonames.org/searchJSON?q={{ $json.Localisation }}&maxRows=1&username=aimanetest\n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1120,
+        -280
+      ],
+      "id": "629b49ed-e9e6-4896-9dd2-68c751c07972",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.skrapp.io/api/v2/find",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "firstName",
+              "value": "={{ ($json.Nom || '').toString().trim().replace(/[\\n-]/g, '').split(' ')[0].trim() }}"
+            },
+            {
+              "name": "lastName",
+              "value": "={{ ($json.Nom || '').toString().trim().replace(/[\\n-]/g, '').split(' ').slice(1).join(' ').trim() }}"
+            },
+            {
+              "name": "domain",
+              "value": "={{ $('Basic LLM Chain').item.json.text.replace(/[\\n-]/g, '').trim() }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Access-Key",
+              "value": "1464434860lhnWFpIwwpqD9l7ZtQhzrvRAUH0ju4hA"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1260,
+        200
+      ],
+      "id": "0a4861a9-4460-4140-9728-7ebe6c28c94c",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Extrait le domaine web de l'entreprise:{{ $json.Entreprise }} . Réponds uniquement avec le domaine sans http:// ni www. ni LinkedIn"
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        1200,
+        -640
+      ],
+      "id": "827ba967-5d3c-42d3-ba3b-d0a53b631ece",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-1.5-flash-001-tuning",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1220,
+        -460
+      ],
+      "id": "652c6d58-16f1-4380-852e-04f2133e1328",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XWEeGf1OCfdHmU7O",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1620,
+        -440
+      ],
+      "id": "b879d69b-9d4f-4e38-b337-6bcc58711ec7",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "url": "= https://api.hunter.io/v2/email-finder?domain={{$('Merge').item.json.text}}&first_name={{ ($('Edit Fields4').item.json.Nom || '').toString().trim().replace(/[\\n-]/g, '').split(' ')[0].trim() }}&last_name={{ ($('Edit Fields4').item.json.Nom || '').toString().trim().replace(/[\\n-]/g, '').split(' ').slice(1).join(' ').trim() }}&api_key=41feb44cc0e995240d51f2ba146744c229ecf9a3",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1900,
+        -460
+      ],
+      "id": "96037cc1-e54f-463c-bb9c-a5d441f4eba2",
+      "name": "HTTP Request3(Hunter.io)"
+    },
+    {
+      "parameters": {
+        "url": "https://api.leadiq.com/graphql",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendHeaders": true,
+        "specifyHeaders": "json",
+        "jsonHeaders": "{\n  \"Content-Type\": \"application/json\",\n  \"Accept\": \"application/json\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"query\": \"query SearchPeople($input: SearchPeopleInput!) { searchPeople(input: $input) { results { name { fullName } currentPositions { title companyInfo { name } phones { value type } } } }\",\n  \"variables\": {\n    \"input\": {\n      \"query\": \"\",\n      \"limit\": 10,\n      \"resolvePhones\": true\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1240,
+        -60
+      ],
+      "id": "af351314-17a7-4453-993e-afa7b92be6ba",
+      "name": "HTTP Request3",
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "2DrUBeDoAmcotRpV",
+          "name": "Query Auth account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields8": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields7": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields6": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        []
+      ]
+    },
+    "Merge": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request3(Hunter.io)": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "993f32e8-baf0-4396-9ee2-43a6ebd5ea5c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b52c2e4ae37972d346adc8194a97076d80949016d3a4879a62a863340d91e894"
+  },
+  "id": "4oU7W6m5kglxG5KB",
+  "tags": []
+}

@@ -1,0 +1,202 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c6a449c8-0dd2-44dd-ab27-a3794945978d",
+      "name": "Cron",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "requestMethod": "POST",
+        "url": "https://afrikan-campus1.odoo.com/jsonrpc",
+        "jsonParameters": true,
+        "options": {},
+        "bodyParametersJson": "={\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\n      \"afrikan-campus1\",\n      {{$json[\"result\"]}},\n      \"7e375ff4505cd346111609bb8b095922bbd89229\",\n      \"crm.lead\",\n      \"search_read\",\n      [\n        [\n          [\"stage_id.name\", \"=\", \"Nouveau\"],\n          [\"create_date\", \"<\", \"{{$now.minus(2, 'days').format('YYYY-MM-DD HH:mm:ss')}}\"]\n        ]\n      ],\n      {\n        \"fields\": [\"id\", \"name\", \"email_from\", \"user_id\", \"create_date\"]\n      }\n    ]\n  },\n  \"id\": 1\n}"
+      },
+      "id": "62012feb-133f-4eea-adca-add4e14c9ada",
+      "name": "HTTP Request (Odoo get leads)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "7f254d9c-f218-48f8-9e83-470a7776001f",
+      "name": "SplitInBatches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 1,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "TON_EMAIL@tondomaine.com",
+        "toEmail": "={{$json[\"email_from\"]}}",
+        "subject": "Suivi de votre demande",
+        "text": "Bonjour {{$json[\"name\"]}},\n\nNous revenons vers vous concernant votre demande. N’hésitez pas à répondre à cet email pour échanger avec notre équipe commerciale.\n\nCordialement,\nL’équipe AFRIKAN CAMPUS",
+        "options": {}
+      },
+      "id": "9f96588f-eebb-40d8-b123-358175e38218",
+      "name": "Send Email au lead",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [
+        740,
+        120
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "ug9ka7PaGFf0ITRv",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "requestMethod": "POST",
+        "url": "https://afrikan-campus1.odoo.com/jsonrpc",
+        "jsonParameters": true,
+        "options": {},
+        "bodyParametersJson": "{\"jsonrpc\": \"2.0\",\"method\": \"call\",\"params\": {\"service\": \"object\",\"method\": \"execute_kw\",\"args\": [\"afrikan-campus1\",\"elfenniaimane@gmail.com\",\"7e375ff4505cd346111609bb8b095922bbd89229\",\"mail.message\",\"create\",[{\"model\": \"crm.lead\",\"res_id\": {{$json[\"id\"]}},\"body\": \"Relance automatique envoyée le {{ $now.format('YYYY-MM-DD HH:mm:ss') }}\"}]]},\"id\": 2}"
+      },
+      "id": "cdbaee72-ba8c-4e03-b4c3-3dfc09b801cd",
+      "name": "HTTP Request (add note Odoo)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json[\"email_from\"]}}",
+        "subject": "recoomeder",
+        "message": "=Bonjour {{$json[\"name\"]}},  Nous revenons vers vous concernant votre demande. N’hésitez pas à répondre à cet email pour échanger avec notre équipe commerciale.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        -120
+      ],
+      "id": "8cdff353-ea4f-4216-a862-13713d4f6e35",
+      "name": "Gmail",
+      "webhookId": "8935ba35-5bd3-443b-a760-e7e501bec032",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "fHNUupFUnhggDteq",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": " https://afrikan-campus1.odoo.com/jsonrpc",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"common\",\n    \"method\": \"authenticate\",\n    \"args\": [\n      \"afrikan-campus1\",                    \n      \"elfenniaimane@gmail.com\",             \n      \"7e375ff4505cd346111609bb8b095922bbd89229\", \n      {}\n    ]\n  },\n  \"id\": 1\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        80,
+        -40
+      ],
+      "id": "2eb4d7ba-3525-474e-80c9-8b2e68b098c6",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cron": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request (Odoo get leads)": {
+      "main": [
+        [
+          {
+            "node": "SplitInBatches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SplitInBatches": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email au lead": {
+      "main": [
+        []
+      ]
+    },
+    "Gmail": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request (add note Odoo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request (Odoo get leads)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "05eb8a35-34cd-4ca3-9020-7759e04ece25",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b52c2e4ae37972d346adc8194a97076d80949016d3a4879a62a863340d91e894"
+  },
+  "id": "1jb7QwuyOmfaroA3",
+  "tags": []
+}

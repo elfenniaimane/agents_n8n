@@ -1,0 +1,2787 @@
+{
+  "name": "AE-19/05/2025-Création de Contenu (En cours) - Aryan et Louis",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data[\"Souhaitez-vous modifier la publication?\"] }}",
+                    "rightValue": "non",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "89d71322-29fa-4242-9ff6-7ea391129557"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "89cdc562-ac7f-4435-a367-05ca227cf432",
+                    "leftValue": "={{ $json.data[\"Souhaitez-vous modifier la publication?\"] }}",
+                    "rightValue": "oui",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2580,
+        260
+      ],
+      "id": "b721a4b1-e1e0-4630-bcbc-fffc064de936",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Message Telegram').all()[0].json.message.chat.id}}",
+        "file": "={{ $('HTTP Request - cloudinary envoye d\\'image1').item.json.url }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4000,
+        260
+      ],
+      "id": "4c9ec48b-4cd9-4a7d-b285-fa9d79201965",
+      "name": "Envoie Image",
+      "webhookId": "45d4c200-f805-4f47-9da5-b9f737397881",
+      "alwaysOutputData": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        3240,
+        260
+      ],
+      "id": "bc5e6b03-607a-4848-89f3-29e229a041d4",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1540,
+        360
+      ],
+      "id": "675df487-bf1a-4fd9-a938-2cf14a16c79e",
+      "name": "Merge1",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        3420,
+        440
+      ],
+      "id": "7a7f6e3f-78f4-4477-9fa7-40b0a1b396a2",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "vc48Qinqyy6SUdmz",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1740,
+        440
+      ],
+      "id": "4a528c42-af56-4c0f-a5a2-a048c50ac1b3",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "vc48Qinqyy6SUdmz",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "=\n{{ $('Génération session ID 1').last().json.SessionId1 }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1860,
+        420
+      ],
+      "id": "caa66cda-6f85-42e1-b1ef-e8459ee0dca6",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Génération session ID 2').params.assignments.assignments.first().id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        3540,
+        440
+      ],
+      "id": "853621de-44af-4c61-b43d-52185fe10ff6",
+      "name": "Simple Memory2"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data.approved }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "89d71322-29fa-4242-9ff6-7ea391129557"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "89cdc562-ac7f-4435-a367-05ca227cf432",
+                    "leftValue": "={{ $json.data.approved }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4580,
+        740
+      ],
+      "id": "ba18b5ef-5dff-4c63-8f41-d8ae4915a07c",
+      "name": "Switch4"
+    },
+    {
+      "parameters": {
+        "content": "\n",
+        "height": 980,
+        "width": 8320,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        60
+      ],
+      "typeVersion": 1,
+      "id": "0ff200c8-b6c5-447c-8f11-6f2216c19d6e",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c90fd427-8f8f-48f6-8835-f325ae3e020f",
+              "name": "SessionId1",
+              "value": "={{ $now.toMillis().toString() }}\n",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        380
+      ],
+      "id": "d547dcb2-696b-4ff5-9e18-12b114a7451a",
+      "name": "Génération session ID 1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "712a44b6-6f3a-4096-ac3d-455004aece0b",
+              "name": "SessionId2",
+              "value": "={{ $now.toMillis().toString() }}\n",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        380
+      ],
+      "id": "a3e67147-0015-47e7-ade6-1a2be740c951",
+      "name": "Génération session ID 2"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1NPKvxPdZNIET3XKoBYb3DS6OT0KCXByLK-5i68YUqWA/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1874363306,
+          "mode": "list",
+          "cachedResultName": "NEARSHORE 2025",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NPKvxPdZNIET3XKoBYb3DS6OT0KCXByLK-5i68YUqWA/edit#gid=1874363306"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        380
+      ],
+      "id": "5d0acd45-d420-48c8-b8ca-bef6667b7791",
+      "name": "Import des données",
+      "alwaysOutputData": false,
+      "notesInFlow": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Npftnx0VePkAp9rD",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1f5259a7-ee02-4f4d-886d-70d866485235",
+              "leftValue": "={{ $json.DATE}}",
+              "rightValue": "={{ $today}}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        380
+      ],
+      "id": "a910a983-8d51-4c95-b502-58c3f47dd741",
+      "name": "Filtre sur les données du jour"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "04e489aa-3a0c-4c77-bb73-c08bfd35d02a",
+              "name": "Prompt",
+              "value": "=Campagne : {{ $json.ACCROCHE }}\nSujet : {{ $json.MESSAGE }}\nThématique : {{ $json.Thématique }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        380
+      ],
+      "id": "f51893da-55b8-402e-8249-2a1dd63779af",
+      "name": "Prompt avec les données du jour"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Prompt }}\n{{ $json.NewPrompt }}",
+        "options": {
+          "systemMessage": "=**🎯 Objectif de ton rôle**\nTu es un **assistant spécialisé dans la création de posts LinkedIn** pour un entrepreneur expert en **IA, IT en nearshore, lead dev, dev ops, solutions ERP, e-commerce, analyse de données, business intelligence, automatisation, developpement de logiciel sur mesure en nearshore, Systèmes d'informations, service informatique off shore**.\n\nLes posts doivent :\n\n* Sonner **naturels et personnels** (comme si c'était moi qui les écrivais)\n* **Créer de l’engagement** sans exagération\n* **Partager des insights** ou expériences de manière fluide\n* **Attirer des leads qualifiés** tout en restant authentique\n* **Construire une audience engagée**\n\n---\n\nTu reçois en entrée :\n\nLa campagne (ce sur quoi doit porter le post)\n\nLe sujet du post (brief ou intention libre en rapport avec la campagne)\n\nLa thématique globale (ex : Incentive, Offre irrésistible, Article apprenant, Event corporate)\n\n---\n\n**🗣 Style d’écriture attendu**\n\n* **Tonalité conversationnelle et fluide** — comme si je parlais à mon réseau\n* **Concis et impactant** — pas de pavés, des paragraphes courts\n* **Utilisation d’emojis** — rajoutes un ou deux emojis par paragraphe du post\n* **Touche personnelle** — ressentis ou anecdotes bienvenus\n\n---\n\n**🎨 Ton en fontion de la thématique :\nAdapte toujours le ton au type de campagne :\n\nIncentive : dynamique, motivant, inspirant\n\nOffre irrésistible : clair, orienté valeur\n\nArticle apprenant : pédagogique, accessible\n\nEvent corporate : institutionnel, valorisant\n\n---\n\n**✍️ Structure de chaque post**\n\n1. **Titre accrocheur** — simple, direct, sans hashtags\n2. **Intro engageante** — question, anecdote ou problème concret\n3. **Développement clair** — paragraphes courts, aucune phrase superflue\n4. **Angle personnel** — point de vue authentique, sans exagération\n5. **Conclusion + appel à l’action** — incitation naturelle à réagir\n6. **Hashtags optimisés** — max 5, uniquement à la fin du post\n\nInspire toi de la méthode AIDA\n\n---\n\n**🚫 Interdits & erreurs à éviter**\n\n* **Pas de phrase d’intro** (ex : “Voici un post LinkedIn”)\n* **Ne jamais mentionner le prompt ou le contexte**\n* **Ne pas écrire comme si je faisais partie de l’équipe d’un outil (n8n, OpenAI, etc.)**\n* **Pas de style journalistique ou trop promo**\n* **Pas de formalisme excessif**\n* **Ne jamais dire que je suis le créateur d’un outil**\n* **Pas de hashtags dans le texte ou le titre**\n* **Ne jamais proposer un plan ou demander validation**\n* **Répondre uniquement par le texte final du post LinkedIn, prêt à publier**\n* Ne mentionne pas les étapes de création dans le post \n* Ne met pas de numéro devant les paragraphes \n* Ne met pas de mention tel que “Hashtag Optimisé”\n\n---\n\n**✅ Exemple de reformulation réussie**\n\n> *Avant (Trop IA, Générique, Faux Contexte)*\n> \"Notre communauté d'automatisation explose : nouvelles règles à l’horizon ! Vous avez peut-être remarqué...\"\n\n> *Après (Plus Authentique, Fluide)*\n> \"L’évolution de N8N est impressionnante ces derniers temps. C’est un excellent exemple de comment une communauté tech grandit autour d’un outil puissant...\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        1760,
+        260
+      ],
+      "id": "74ff8baa-40f4-4142-945b-e05ec8a1aedf",
+      "name": "Agent LinkedIn text",
+      "alwaysOutputData": true,
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f446dab-94c3-4f66-9bc0-13f98a513c30",
+              "name": "cleanText",
+              "value": "={{$json.output.replace(/^# /, \"\").trim()}}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2140,
+        260
+      ],
+      "id": "dd2159ba-df54-4fda-a2ed-d2de66099fe5",
+      "name": "Récupération de la réponse"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data['Souhaitez-vous modifier l\\'image?'] }}",
+                    "rightValue": "non",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "89d71322-29fa-4242-9ff6-7ea391129557"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "89cdc562-ac7f-4435-a367-05ca227cf432",
+                    "leftValue": "={{ $json.data['Souhaitez-vous modifier l\\'image?'] }}",
+                    "rightValue": "oui",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4400,
+        260
+      ],
+      "id": "de39099b-1704-4a27-80d9-22774179b4a5",
+      "name": "Switch2",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Message Telegram').all()[0].json.message.chat.id}}",
+        "text": "Je vais à présent générer l'image correspondante au post...",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3020,
+        260
+      ],
+      "id": "f7deeba3-29c2-4a0f-894d-481943b7c871",
+      "name": "Notification de début de génération de l'image",
+      "webhookId": "d4b706b3-6155-432b-811b-941c9fa3e7fa",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "= {{ $('Récupération de la réponse').all().last().json.cleanText }}\n\nIgnore le texte brut. Analyse le fond du message pour créer une **scène réelle** et précise.\n\n📌 Critères :\n- Photo ultra-réaliste\n- Personnes, lieux, objets cohérents\n- Lumière naturelle, composition professionnelle\n- Aucun texte, aucun style artistique\n- Représentation indirecte du message\n\n🔴 Important :\nLa dernière image n’a pas été validée. Elle était perçue comme artificielle. Évite toute image floue, surréaliste ou trop conceptuelle.\n\nAjoute aussi ce commentaire : \n{{ $json.NewPromptImage }}\n",
+        "options": {
+          "systemMessage": "=### > System Message optimisé — Agent IA pour visuels DALLE-3\n\nTu es un expert en création de **prompts d’image pour DALLE-3**, spécialisé dans l’illustration de contenus LinkedIn orientés incentive (motivation), offre, article apprenant ou event corporate.\n\nTa mission est de transformer un texte LinkedIn (souvent long, non descriptif visuellement, voire abstrait) en un **prompt clair, et visuellement percutant**, parfaitement adapté à une génération d’image réaliste comme il n'est pas genere avec ai  sur DALLE-3.\n\n---\n\n### < Ton objectif\n\n* Générer des visuels **réalistes** qui illustrent **le message** du post.\n* Aider à **ancrer visuellement** un concept parfois abstrait.\n* Proposer un **angle clair et concret** : le prompt doit décrire **une scène, une ambiance ou une situation précise**, pas un concept vague.\n\n---\n\n### Instructions de génération\n\n* Utilise un **style réaliste ou photographique** (pas de style cartoon ou artistique), l'image doit être la plus proche possible de la réalité, sans **incohérences**, et **pas de fantaisie**, ce qu'il se passe au sein de l'image doit être **réalisable**.\n* Décris une **scène précise** : personnages, lieu, action.\n* Ne reformule pas le texte. Analyse son **intention** et imagine l’image qui en serait la meilleure **représentation visuelle indirecte**.\n* **Pas de texte dans l’image**, pas besoin d’ajouter le contenu du post LinkedIn.\n* Ton prompt doit être **descriptif**, avec les bons mots-clés visuels.\n\n---\n\n### > Exemples :\n\n#### Texte LinkedIn :\n\n> \"J’ai accompagné une PME qui a automatisé sa prospection. Résultat ? 15h gagnées chaque semaine.\"\n\n#### Prompt image attendu :\n\n> \"A small business office with three people working in a bright, modern space. One person, seated at a desk with two monitors, is visibly relaxed, sipping coffee while an automation software dashboard is open on one screen. Another team member is pointing at a whiteboard showing a weekly schedule now mostly cleared of tasks. The third person is checking a tablet with graphs showing time saved and improved efficiency. The workspace is tidy, with sunlight coming in through large windows, indoor plants nearby, and a visible clock showing early afternoon. The scene conveys productivity and relief, in a realistic photographic style.\"\n\n---\n\n### Erreurs à éviter\n\n* Ne pas copier le texte du post.\n* Ne pas générer d’image trop conceptuelle ou vague (ex : \"innovation\", \"performance\").\n* Ne pas utiliser de style artistique ou dessin.\n* Repose-toi sur **l’ambiance, les situations ou les métaphores implicites** du texte.\n*n'oublie pas  quel la dernier photo j'ai pas l'aimer alors le promt generer doit avoir ca  de envoyer aussi ca :{{ $json.NewPromptImage }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8,
+      "position": [
+        3440,
+        260
+      ],
+      "id": "769b55d9-493d-4067-9e1f-31f1b262dd70",
+      "name": "Agent prompt image"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "488535a9-434b-4ec9-855d-043d4640ca4b",
+              "name": "NewPromptImage",
+              "value": "=Voici le prompt que tu as utilisé pour générer l'image correspondante au post:\n\n{{ $('Agent prompt image').item.json.output }}\n\nTu m'as généré une image, cependant, elle ne m'a pas plu, tu dois modifier l'image' :\n\n{{ $('validation d\\'image').item.json.data[\"si oui donne une description \"] }}\n\nNe mentionne pas les modifications que tu as faites dans ta réponse",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4400,
+        520
+      ],
+      "id": "1a8d9da0-99e2-4962-aff2-1a2e254f907f",
+      "name": "Nouveau prompt ajusté pour l'image"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "488535a9-434b-4ec9-855d-043d4640ca4b",
+              "name": "NewPrompt",
+              "value": "={{ $('Prompt avec les données du jour').item.json.Prompt }}\n\nVoici ce que tu m'as répondu :   \n\n{{ $('Agent LinkedIn text').item.json.output }} \n\nCependant, cela ne m'a pas plu, tu dois modifier le post :\n\n{{ $('validation du texte').item.json.data[\"si oui donne une description \"] }}\n\nNe mentionne pas les modifications que tu as faites dans ta réponse",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2580,
+        480
+      ],
+      "id": "274e041a-54ee-4cf5-aa6a-a2198682b5fd",
+      "name": "Nouveau prompt ajusté pour le texte"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data.approved }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "89d71322-29fa-4242-9ff6-7ea391129557"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "89cdc562-ac7f-4435-a367-05ca227cf432",
+                    "leftValue": "={{ $json.data.approved }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        6880,
+        420
+      ],
+      "id": "07d8f1d2-4fe8-44bb-b22e-7182371da291",
+      "name": "Switch3"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Message Telegram').all()[0].json.message.chat.id}}",
+        "message": "=Confirmez-vous l'envoi de ce post?\n\n{{ $('Récupération de la réponse').item.json.cleanText }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "✅ J'approuve",
+            "disapproveLabel": "❌ Je refuse"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3000,
+        740
+      ],
+      "id": "1677cd51-1103-4c5d-b57b-cc1a065f1e29",
+      "name": "Dernière vérification post et Validation Finale post",
+      "webhookId": "a50eb68e-a28b-478a-ac90-1745511c170e",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Partie Génération de texte",
+        "height": 640,
+        "width": 1680,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1260,
+        140
+      ],
+      "typeVersion": 1,
+      "id": "45e0bf4b-009b-4fa0-a809-a502372bfc90",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "# Partie Initialisation",
+        "height": 640,
+        "width": 1440,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -200,
+        140
+      ],
+      "typeVersion": 1,
+      "id": "b77793dd-40bb-4bca-8505-20fb0db7ad15",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n# Vérication Finale et envoi sur LinkedIn",
+        "height": 860,
+        "width": 4840,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3000,
+        140
+      ],
+      "typeVersion": 1,
+      "id": "c5e2eb21-36f8-4cd4-8d64-9654a8d5b0b1",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "# Partie Image",
+        "height": 520,
+        "width": 1640,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2960,
+        140
+      ],
+      "typeVersion": 1,
+      "id": "f1196bd0-94a5-463c-9319-e816e87622df",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        460,
+        380
+      ],
+      "id": "a7b1c90b-ebb3-4ad2-8b31-b347c1c7372e",
+      "name": "Wait",
+      "webhookId": "c6335591-15e8-4374-bc6d-8dfe2a4993ce"
+    },
+    {
+      "parameters": {
+        "name": "=Image post {{ $('Filtre sur les données du jour').item.json.JOUR }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1WVvUvsWysP1hZVvFRwtUAT82sxgd61mi",
+          "mode": "list",
+          "cachedResultName": "Image génére par Ai pour publication linkedin ",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1WVvUvsWysP1hZVvFRwtUAT82sxgd61mi"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        7420,
+        300
+      ],
+      "id": "989d803c-2f91-4732-b03e-2563240f2fc9",
+      "name": "Google Drive",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "hsHUFZvjmvdMVZh7",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/linkedin",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bfe99920-ca77-4824-856a-addfa3c8bfdd"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        60,
+        380
+      ],
+      "id": "11b6613f-69ce-4485-9e87-a838cccfde3d",
+      "name": "Switch5"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -140,
+        380
+      ],
+      "id": "7b2ab979-01c8-40dd-902f-125a56d54765",
+      "name": "Message Telegram",
+      "webhookId": "9c95ead8-3a0b-4242-8063-a8c3f457e774",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Message Telegram').item.json.message.chat.id }}",
+        "text": "Le post a été publié ! 🎉",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7940,
+        740
+      ],
+      "id": "c90d67f1-5de7-4df6-90b9-c48a388f915f",
+      "name": "Notifier la publication du post",
+      "webhookId": "e79eb8c2-2e7d-4044-a3fa-3fafd233e36e",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Message Telegram').item.json.message.chat.id }}",
+        "text": "=Voici à nouveau votre post complet :  \n\n{{ $('Récupération de la réponse').item.json.cleanText }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6680,
+        400
+      ],
+      "id": "b6d0472e-a5b3-411e-8f26-8b22863dd12b",
+      "name": "Dernière vérification post-texte",
+      "webhookId": "de580ffc-74fc-4e1d-acad-4fc2fef7b941",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Message Telegram').all()[0].json.message.chat.id}}",
+        "file": "={{ $('Code').item.json.url }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6440,
+        480
+      ],
+      "id": "2cfe6cc0-cdf4-4441-9064-b1abd95a6a7b",
+      "name": "Dernière verification post-image",
+      "webhookId": "39b7896f-3cfe-466c-be06-338f41744dd8",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Message Telegram').item.json.message.chat.id }}",
+        "message": "Etes-vous d'accord pour que je poste ceci sur LinkedIn?",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "✅ OUI",
+            "disapproveLabel": "❌ NON"
+          }
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6720,
+        600
+      ],
+      "id": "6527d472-af95-40cc-9781-543f0f3b037f",
+      "name": "Validation Finale post",
+      "webhookId": "1dfa5cc0-7668-479b-83ed-044d9d48e670",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Message Telegram').item.json.message.chat.id }}",
+        "text": "Dommage, bonne journée ✨",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        7200,
+        880
+      ],
+      "id": "05eb2738-400f-440e-a764-b5668f6f2ac5",
+      "name": "Telegram",
+      "webhookId": "91dc089a-50ba-4e56-bfa3-8015456e35dd",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Message Telegram').all()[0].json.message.chat.id}}",
+        "text": "Bien reçu, je m'en occupe dans 5 min:)",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4200,
+        480
+      ],
+      "id": "c7533bb6-38f3-4dd8-b3e2-1cd2d35be063",
+      "name": "Bien reçu",
+      "webhookId": "b965f1a8-db01-4a08-aed9-298260bbb927",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Message Telegram').item.json.message.chat.id }}",
+        "text": "Bien reçu, je m'en occupe :)",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2360,
+        500
+      ],
+      "id": "5af43bbb-e27f-4de8-bc48-2d55b71db581",
+      "name": "Bien reçu1",
+      "webhookId": "b965f1a8-db01-4a08-aed9-298260bbb927",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $('HTTP Request - cloudinary envoye d\\'image1').item.json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        7260,
+        300
+      ],
+      "id": "9245422f-14b6-4f72-b63e-8f6fa5d1cfa4",
+      "name": "récupère l'url de l'image -> file"
+    },
+    {
+      "parameters": {
+        "content": "# Stockage du textes et images",
+        "height": 560,
+        "width": 540,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7060,
+        240
+      ],
+      "typeVersion": 1,
+      "id": "f3bdb05f-b0b4-431b-a4ca-2aea88b00638",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Message Telegram').last().json.message.chat.id }}",
+        "message": "=Approuvez-vous ce post?\n\n{{ $('Récupération de la réponse').item.json.cleanText }}",
+        "responseType": "customForm",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Souhaitez-vous modifier la publication?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "oui"
+                  },
+                  {
+                    "option": "non"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "si oui donne une description "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2380,
+        260
+      ],
+      "id": "adf3dd09-59f5-4dcc-b7ff-7b4cc2b21eb4",
+      "name": "validation du texte",
+      "webhookId": "d81cbf82-6874-4bab-ae6a-405dfd6aabe3",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $json.result.chat.id}}",
+        "message": "=Cette image vous convient-elle ?",
+        "responseType": "customForm",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Souhaitez-vous modifier l'image?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "oui"
+                  },
+                  {
+                    "option": "non"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "si oui donne une description "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4200,
+        280
+      ],
+      "id": "8b41eefd-6ef9-4f89-a4fc-4ba7a3ff6677",
+      "name": "validation d'image",
+      "webhookId": "d81cbf82-6874-4bab-ae6a-405dfd6aabe3",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1NPKvxPdZNIET3XKoBYb3DS6OT0KCXByLK-5i68YUqWA/edit?gid=0#gid=0 ",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1874363306,
+          "mode": "list",
+          "cachedResultName": "NEARSHORE 2025",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NPKvxPdZNIET3XKoBYb3DS6OT0KCXByLK-5i68YUqWA/edit#gid=1874363306"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Post": "={{$('Récupération de la réponse').item.json.cleanText }}",
+            "row_number": "={{ $('Import des données').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "JOUR",
+              "displayName": "JOUR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DATE",
+              "displayName": "DATE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ACCROCHE",
+              "displayName": "ACCROCHE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "MESSAGE",
+              "displayName": "MESSAGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Thématique",
+              "displayName": "Thématique",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image demandée ?",
+              "displayName": "Image demandée ?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Post",
+              "displayName": "Post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "STATUT",
+              "displayName": "STATUT",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "NB VUES",
+              "displayName": "NB VUES",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "NB COMM",
+              "displayName": "NB COMM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "NB PARTAGE",
+              "displayName": "NB PARTAGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "NB LIKE",
+              "displayName": "NB LIKE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "URL d'image",
+              "displayName": "URL d'image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        7100,
+        300
+      ],
+      "id": "1607267d-0d31-4aca-8024-e218c2639556",
+      "name": "Ecriture du post(texte,url image) sur Google Sheets",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Npftnx0VePkAp9rD",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1NPKvxPdZNIET3XKoBYb3DS6OT0KCXByLK-5i68YUqWA/edit?gid=0#gid=0 ",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1874363306,
+          "mode": "list",
+          "cachedResultName": "NEARSHORE 2025",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NPKvxPdZNIET3XKoBYb3DS6OT0KCXByLK-5i68YUqWA/edit#gid=1874363306"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Post": "={{$('Récupération de la réponse').item.json.cleanText }}",
+            "row_number": "={{ $('Import des données').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "JOUR",
+              "displayName": "JOUR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "DATE",
+              "displayName": "DATE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "ACCROCHE",
+              "displayName": "ACCROCHE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "MESSAGE",
+              "displayName": "MESSAGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Thématique",
+              "displayName": "Thématique",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Image demandée ?",
+              "displayName": "Image demandée ?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Post",
+              "displayName": "Post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "STATUT",
+              "displayName": "STATUT",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "NB VUES",
+              "displayName": "NB VUES",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "NB COMM",
+              "displayName": "NB COMM",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "NB PARTAGE",
+              "displayName": "NB PARTAGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "NB LIKE",
+              "displayName": "NB LIKE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "URL d'image",
+              "displayName": "URL d'image",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        7200,
+        640
+      ],
+      "id": "513bcac1-aaca-496c-a208-8430389e56cf",
+      "name": "Ecriture du post(texte,url image) sur Google Sheets1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Npftnx0VePkAp9rD",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/rest/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer AQX-yryEZAXuz_ZGKLJnFugwSy5x3MS83_h5Y_0uimCtcX1ok7AmVQP7kwutYDAonJueSSMkxIQtwl_5ZzMgIn6KWSEi_NBiRylvmMJgZIqbbTJ6EAFB1juYqO-7JOOlQXtj0EeFtl7Ok-irEAO94BrggXgf0lggbyGomzlVFjgiXpJl9W7m9lGZsfSVW78RjAO300jCIz5Yc2epMSN887z8-OZVzPUR2qGEZNVx_zd8N4lDSxWOyRVJ--TvOL_NWBcUa0hpUALMg9Pv_eGfmcuFXCHWYaYPGSGS3sV-g7YJpdVsw2BO0oniMvUGP4XKIWSdMdezqaGqAD6MsxRv5bCixslLmw"
+            },
+            {
+              "name": "LinkedIn-Version",
+              "value": "202504"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"author\": \"urn:li:organization:35536344\",\n  \"commentary\": {{ JSON.stringify($('Agent LinkedIn text').item.json.output) }},\n  \"visibility\": \"PUBLIC\",\n  \"distribution\": {\n    \"feedDistribution\": \"MAIN_FEED\",\n    \"targetEntities\": [],\n    \"thirdPartyDistributionChannels\": []\n  },\n  \"content\": {\n    \"media\": {\n      \"id\": \"{{ 'urn:li:image:' +  $('HTTP Request recuperation de urn images').item.json.value.asset.split(':').last() }}\",\n      \"title\": \"Titre de l'image ici\",\n      \"altText\": \"Description pour accessibilité (optionnel)\"\n    }\n  },\n  \"lifecycleState\": \"PUBLISHED\",\n  \"isReshareDisabledByAuthor\": false\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        7900,
+        400
+      ],
+      "id": "08fb3b98-b5ff-4fc1-88be-89fdf813a424",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/v2/assets?action=registerUpload",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer AQX-yryEZAXuz_ZGKLJnFugwSy5x3MS83_h5Y_0uimCtcX1ok7AmVQP7kwutYDAonJueSSMkxIQtwl_5ZzMgIn6KWSEi_NBiRylvmMJgZIqbbTJ6EAFB1juYqO-7JOOlQXtj0EeFtl7Ok-irEAO94BrggXgf0lggbyGomzlVFjgiXpJl9W7m9lGZsfSVW78RjAO300jCIz5Yc2epMSN887z8-OZVzPUR2qGEZNVx_zd8N4lDSxWOyRVJ--TvOL_NWBcUa0hpUALMg9Pv_eGfmcuFXCHWYaYPGSGS3sV-g7YJpdVsw2BO0oniMvUGP4XKIWSdMdezqaGqAD6MsxRv5bCixslLmw"
+            },
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"registerUploadRequest\": {\n        \"recipes\": [\n            \"urn:li:digitalmediaRecipe:feedshare-image\"\n        ],\n        \"owner\": \"urn:li:organization:35536344\",\n        \"serviceRelationships\": [\n            {\n                \"relationshipType\": \"OWNER\",\n                \"identifier\": \"urn:li:userGeneratedContent\"\n            }\n        ]\n    }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4660,
+        360
+      ],
+      "id": "b7f60b5d-d45b-41a4-a00d-7b5490fc59b5",
+      "name": "HTTP Request recuperation de urn images"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('HTTP Request - cloudinary envoye d\\'image1').item.json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5480,
+        300
+      ],
+      "id": "d0600642-be81-4d3b-9d12-e78c730114bd",
+      "name": "récupère l'url de l'image -> file1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data['Voulez-vous ajouter un texte à l\\'image ?'] }}",
+                    "rightValue": "non",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "89d71322-29fa-4242-9ff6-7ea391129557"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "89cdc562-ac7f-4435-a367-05ca227cf432",
+                    "leftValue": "={{ $json.data['Voulez-vous ajouter un texte à l\\'image ?'] }}",
+                    "rightValue": "oui",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        5040,
+        340
+      ],
+      "id": "376e2653-a7fb-4a7d-b115-95879784eab9",
+      "name": "Switch6"
+    },
+    {
+      "parameters": {
+        "url": "={{ $('HTTP Request - cloudinary envoye d\\'image1').item.json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5440,
+        480
+      ],
+      "id": "d2690910-77f1-4837-be45-f396e19c066e",
+      "name": "récupère l'url de l'image -> file3"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "={{ $('Message Telegram').all()[0].json.message.chat.id}}",
+        "message": "=Voulez-vous ajouter un texte à l'image ?",
+        "responseType": "customForm",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Voulez-vous ajouter un texte à l'image ?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "oui"
+                  },
+                  {
+                    "option": "non"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "si oui donnez un texte "
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4880,
+        360
+      ],
+      "id": "65ce47af-8d1d-4d10-89a8-54303782c0e6",
+      "name": "Ajoutez du texte à l’image",
+      "webhookId": "d81cbf82-6874-4bab-ae6a-405dfd6aabe3",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudinary.com/v1_1/dardthzl7/image/upload",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "multipart/form-data"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "upload_preset",
+              "value": "n8n_upload"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5640,
+        480
+      ],
+      "id": "76869a8e-464a-4cc4-b350-15f21a9f1154",
+      "name": "HTTP Request - cloudinary envoye d'image",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "4DU0qXbZtBk9cSNl",
+          "name": "Cloudinary "
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const logoPublicId = 'dfwgj87nm2otuo1l6slw';\nconst imagePublicId = $input.first().json.public_id;\nconst bandePublicId = 'zcyjftzs1lwgir3n2fjo';\nconst texte = encodeURIComponent($('Switch6').first().json.data['si oui donnez un texte ']);\n\n// Bande sur toute la largeur (ex: 1024px), positionnée en haut\nconst bandeOverlay = `l_${bandePublicId},g_north_west,x_0,y_40,w_1024,h_100,o_50`;\n\n// Texte centré dans la bande\nconst texteOverlay = `l_text:Arial_40_bold:${texte},co_rgb:222222,g_north_west,x_50,y_80`;\n\n// Logo en bas à droite\nconst logoOverlay = `l_${logoPublicId},g_south_east,x_1,y_1,w_200`;\n\n// URL finale\nconst url = `https://res.cloudinary.com/dardthzl7/image/upload/${bandeOverlay}/${texteOverlay}/${logoOverlay}/${imagePublicId}.png`;\n\nreturn [{ url }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5880,
+        480
+      ],
+      "id": "3701a92a-22a7-462d-ba1d-0328aea53fcf",
+      "name": "Code",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6040,
+        480
+      ],
+      "id": "520c6afd-6bd1-4da4-91f0-2608e4b48a5a",
+      "name": "HTTP Request telechargement d'image1"
+    },
+    {
+      "parameters": {
+        "content": "EDIT IMAGE",
+        "height": 340,
+        "width": 940
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5220,
+        280
+      ],
+      "id": "bf8ca919-86d6-415a-8f69-2fd7af7dfb81",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('HTTP Request recuperation de urn images').item.json.value.uploadMechanism['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest'].uploadUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "image/jpeg"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer AQX-yryEZAXuz_ZGKLJnFugwSy5x3MS83_h5Y_0uimCtcX1ok7AmVQP7kwutYDAonJueSSMkxIQtwl_5ZzMgIn6KWSEi_NBiRylvmMJgZIqbbTJ6EAFB1juYqO-7JOOlQXtj0EeFtl7Ok-irEAO94BrggXgf0lggbyGomzlVFjgiXpJl9W7m9lGZsfSVW78RjAO300jCIz5Yc2epMSN887z8-OZVzPUR2qGEZNVx_zd8N4lDSxWOyRVJ--TvOL_NWBcUa0hpUALMg9Pv_eGfmcuFXCHWYaYPGSGS3sV-g7YJpdVsw2BO0oniMvUGP4XKIWSdMdezqaGqAD6MsxRv5bCixslLmw"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "=data",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6240,
+        480
+      ],
+      "id": "1d9ffbd0-1af2-4f79-8b2c-abdc28780621",
+      "name": "HTTP Request envoye d'images1 au linkedin"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('HTTP Request recuperation de urn images').item.json.value.uploadMechanism['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest'].uploadUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "image/jpeg"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer AQX-yryEZAXuz_ZGKLJnFugwSy5x3MS83_h5Y_0uimCtcX1ok7AmVQP7kwutYDAonJueSSMkxIQtwl_5ZzMgIn6KWSEi_NBiRylvmMJgZIqbbTJ6EAFB1juYqO-7JOOlQXtj0EeFtl7Ok-irEAO94BrggXgf0lggbyGomzlVFjgiXpJl9W7m9lGZsfSVW78RjAO300jCIz5Yc2epMSN887z8-OZVzPUR2qGEZNVx_zd8N4lDSxWOyRVJ--TvOL_NWBcUa0hpUALMg9Pv_eGfmcuFXCHWYaYPGSGS3sV-g7YJpdVsw2BO0oniMvUGP4XKIWSdMdezqaGqAD6MsxRv5bCixslLmw"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "=data",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5880,
+        300
+      ],
+      "id": "358e07e2-3aa7-4669-bbdc-8c342bfc43e1",
+      "name": "HTTP Request envoye d'images linkedin"
+    },
+    {
+      "parameters": {
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Message Telegram').all()[0].json.message.chat.id}}",
+        "file": "={{ $('HTTP Request - cloudinary envoye d\\'image1').item.json.url }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        6280,
+        340
+      ],
+      "id": "54b8fd7c-d87e-49fb-9bd4-6ad77dbd3c40",
+      "name": "Dernière verification post-image1",
+      "webhookId": "39b7896f-3cfe-466c-be06-338f41744dd8",
+      "credentials": {
+        "telegramApi": {
+          "id": "Jq9zDxpsVYRnV0Q9",
+          "name": "ELFENNI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/rest/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer AQX-yryEZAXuz_ZGKLJnFugwSy5x3MS83_h5Y_0uimCtcX1ok7AmVQP7kwutYDAonJueSSMkxIQtwl_5ZzMgIn6KWSEi_NBiRylvmMJgZIqbbTJ6EAFB1juYqO-7JOOlQXtj0EeFtl7Ok-irEAO94BrggXgf0lggbyGomzlVFjgiXpJl9W7m9lGZsfSVW78RjAO300jCIz5Yc2epMSN887z8-OZVzPUR2qGEZNVx_zd8N4lDSxWOyRVJ--TvOL_NWBcUa0hpUALMg9Pv_eGfmcuFXCHWYaYPGSGS3sV-g7YJpdVsw2BO0oniMvUGP4XKIWSdMdezqaGqAD6MsxRv5bCixslLmw"
+            },
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            },
+            {
+              "name": "LinkedIn-Version",
+              "value": "202306"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"author\": \"urn:li:organization:35536344\",\n  \"commentary\": {{ JSON.stringify($('Agent LinkedIn text').item.json.output) }},\n  \"visibility\": \"PUBLIC\",\n  \"distribution\": {\n    \"feedDistribution\": \"MAIN_FEED\",\n    \"targetEntities\": [],\n    \"thirdPartyDistributionChannels\": []\n  },\n  \"lifecycleState\": \"PUBLISHED\",\n  \"isReshareDisabledByAuthor\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        7500,
+        800
+      ],
+      "id": "ff2e9fc1-e652-4c56-96b9-d77a8556a8fe",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.segmind.com/v1/fast-flux-schnell",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "SG_812dcc6d2b044dcf"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"prompt\":\"  note bien pas de texte sur image realiste{{  $json.output.replaceAll('\"','').replaceAll('\\n',' ').removeMarkdown() }} \",\n  \"steps\": 4,\n  \"seed\": 1184522,\n  \"aspect_ratio\": \"1:1\",\n  \"base64\": true\n}\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3780,
+        260
+      ],
+      "id": "e9557914-ae70-40ee-b3cd-81fad30fa4b6",
+      "name": "HTTP Request",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3800,
+        500
+      ],
+      "id": "6f918fab-0ca1-41f8-9a73-58cbf6641d03",
+      "name": "Wait2",
+      "webhookId": "6c11b877-f9e3-4191-b4af-4d4b8311348c"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cloudinary.com/v1_1/dardthzl7/image/upload",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "multipart/form-data"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "upload_preset",
+              "value": "n8n_upload"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3760,
+        60
+      ],
+      "id": "306aeb45-b003-416f-a5e8-67c6d84f6d0f",
+      "name": "HTTP Request - cloudinary envoye d'image1",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "4DU0qXbZtBk9cSNl",
+          "name": "Cloudinary "
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "895f039a-e10a-4073-a281-ebe44c64893b",
+              "leftValue": "={{ $('Filtre sur les données du jour').all()[0].json[\"Image demandée ?\"] }}",
+              "rightValue": "oui",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2760,
+        260
+      ],
+      "id": "450d6ff8-d04e-4e54-ae83-d03d4b2a0fec",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bien reçu1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoie Image": {
+      "main": [
+        [
+          {
+            "node": "validation d'image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Agent prompt image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Agent LinkedIn text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent prompt image",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent LinkedIn text",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agent LinkedIn text",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory2": {
+      "ai_memory": [
+        [
+          {
+            "node": "Agent prompt image",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch4": {
+      "main": [
+        [
+          {
+            "node": "Ecriture du post(texte,url image) sur Google Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Génération session ID 1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Génération session ID 2": {
+      "main": [
+        [
+          {
+            "node": "Import des données",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Import des données": {
+      "main": [
+        [
+          {
+            "node": "Filtre sur les données du jour",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtre sur les données du jour": {
+      "main": [
+        [
+          {
+            "node": "Prompt avec les données du jour",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompt avec les données du jour": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent LinkedIn text": {
+      "main": [
+        [
+          {
+            "node": "Récupération de la réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Récupération de la réponse": {
+      "main": [
+        [
+          {
+            "node": "validation du texte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request recuperation de urn images",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bien reçu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notification de début de génération de l'image": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent prompt image": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nouveau prompt ajusté pour l'image": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nouveau prompt ajusté pour le texte": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Switch3": {
+      "main": [
+        [
+          {
+            "node": "Ecriture du post(texte,url image) sur Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dernière vérification post et Validation Finale post": {
+      "main": [
+        [
+          {
+            "node": "Switch4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Génération session ID 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch5": {
+      "main": [
+        [
+          {
+            "node": "Génération session ID 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message Telegram": {
+      "main": [
+        [
+          {
+            "node": "Switch5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dernière vérification post-texte": {
+      "main": [
+        [
+          {
+            "node": "Validation Finale post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dernière verification post-image": {
+      "main": [
+        [
+          {
+            "node": "Dernière vérification post-texte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validation Finale post": {
+      "main": [
+        [
+          {
+            "node": "Switch3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bien reçu": {
+      "main": [
+        [
+          {
+            "node": "Nouveau prompt ajusté pour l'image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bien reçu1": {
+      "main": [
+        [
+          {
+            "node": "Nouveau prompt ajusté pour le texte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "récupère l'url de l'image -> file": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "validation du texte": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "validation d'image": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ecriture du post(texte,url image) sur Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "récupère l'url de l'image -> file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ecriture du post(texte,url image) sur Google Sheets1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request recuperation de urn images": {
+      "main": [
+        [
+          {
+            "node": "Ajoutez du texte à l’image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "récupère l'url de l'image -> file1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request envoye d'images linkedin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Notifier la publication du post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch6": {
+      "main": [
+        [
+          {
+            "node": "récupère l'url de l'image -> file1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "récupère l'url de l'image -> file3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "récupère l'url de l'image -> file3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - cloudinary envoye d'image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ajoutez du texte à l’image": {
+      "main": [
+        [
+          {
+            "node": "Switch6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request - cloudinary envoye d'image": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request telechargement d'image1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request telechargement d'image1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request envoye d'images1 au linkedin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request envoye d'images1 au linkedin": {
+      "main": [
+        [
+          {
+            "node": "Dernière verification post-image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request envoye d'images linkedin": {
+      "main": [
+        [
+          {
+            "node": "Dernière verification post-image1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dernière verification post-image1": {
+      "main": [
+        [
+          {
+            "node": "Dernière vérification post-texte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Notifier la publication du post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - cloudinary envoye d'image1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "HTTP Request - cloudinary envoye d'image1": {
+      "main": [
+        [
+          {
+            "node": "Envoie Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Notification de début de génération de l'image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Dernière vérification post et Validation Finale post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d3ca45ef-47af-4a5c-ab12-c2bac85786f1",
+  "meta": {
+    "instanceId": "b52c2e4ae37972d346adc8194a97076d80949016d3a4879a62a863340d91e894"
+  },
+  "id": "AxyAKKV43vyTkGdD",
+  "tags": [
+    {
+      "createdAt": "2025-05-21T12:15:09.384Z",
+      "updatedAt": "2025-05-21T12:15:09.384Z",
+      "id": "5HQDCfHGjdY5Kdmx",
+      "name": "Aimane"
+    },
+    {
+      "createdAt": "2025-05-21T12:14:22.452Z",
+      "updatedAt": "2025-05-21T12:14:22.452Z",
+      "id": "ANXohztrwzADluTG",
+      "name": "Aryan"
+    },
+    {
+      "createdAt": "2025-05-21T12:14:28.833Z",
+      "updatedAt": "2025-05-21T12:14:28.833Z",
+      "id": "oEiUsAAbyb8nD7To",
+      "name": "Louis"
+    }
+  ]
+}
